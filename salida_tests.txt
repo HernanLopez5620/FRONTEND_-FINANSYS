@@ -1,0 +1,700 @@
+﻿=== LISTA DE TESTS ===
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\widget_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\error_codes_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\create_expense_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\delete_expense_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\get_exchange_rate_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\get_month_summary_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\list_expenses_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\login_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\register_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\list_budgets_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\application\usecases\list_categories_usecase_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\categoria_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\comparacion_mensual_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\gasto_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\presupuesto_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\resumen_mes_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\tasa_cambio_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\domain\entities\user_entity_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\infrastructure\api\mock_auth_adapter_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\infrastructure\api\mock_divisa_adapter_test.dart
+D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\infrastructure\api\mock_gasto_adapter_test.dart
+
+=== LISTA DE CASOS DE USO ===
+compra_extranjera_usecase.dart
+convert_currency_usecase.dart
+create_category_usecase.dart
+create_expense_usecase.dart
+delete_expense_usecase.dart
+get_exchange_rate_usecase.dart
+get_expenses_by_category_usecase.dart
+get_monthly_comparison_usecase.dart
+get_month_summary_usecase.dart
+get_profile_usecase.dart
+list_budgets_usecase.dart
+list_categories_usecase.dart
+list_expenses_usecase.dart
+list_users_usecase.dart
+login_usecase.dart
+logout_usecase.dart
+register_usecase.dart
+save_budget_usecase.dart
+update_expense_usecase.dart
+update_profile_usecase.dart
+update_tema_usecase.dart
+check_session_usecase.dart
+admin_usecases.dart
+check_username_usecase.dart
+exportar_reporte_usecase.dart
+login_google_usecase.dart
+descargar_backup_usecase.dart
+gasto_recurrente_usecases.dart
+recuperar_contrasena_usecases.dart
+meta_ahorro_usecases.dart
+importacion_usecases.dart
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\test\widget_test.dart ===
+// Prueba bÃ¡sica de la aplicaciÃ³n FinanSys.
+//
+// Se verifica que el widget principal de la aplicaciÃ³n
+// puede construirse correctamente.
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:finansys/main.dart';
+import 'package:finansys/presentation/providers/idioma_provider.dart';
+
+void main() {
+  testWidgets('FinanSysApp se construye correctamente', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(FinanSysApp(idioma: IdiomaProvider()));
+
+    // Permite que se complete el primer ciclo de construcciÃ³n
+    // de la aplicaciÃ³n y sus providers.
+    await tester.pump();
+
+    expect(find.text('FinanSys'), findsOneWidget);
+  });
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\create_category_usecase.dart ===
+// application/usecases/create_category_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” crear una nueva categorÃ­a.
+// Correlacionado con POST /api/v1/categorias
+
+import '../../domain/entities/categoria_entity.dart';
+import '../../domain/ports/categoria_port.dart';
+
+class CreateCategoryUseCase {
+  final CategoriaPort _categoriaPort;
+  CreateCategoryUseCase(this._categoriaPort);
+
+  Future<CategoriaEntity> execute(CategoriaEntity categoria) {
+    return _categoriaPort.createCategory(categoria);
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\create_expense_usecase.dart ===
+// application/usecases/create_expense_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” crear un nuevo gasto o ingreso.
+// Correlacionado con POST /api/v1/gastos
+
+import '../../domain/entities/gasto_entity.dart';
+import '../../domain/ports/gasto_port.dart';
+
+class CreateExpenseUseCase {
+  final GastoPort _gastoPort;
+  CreateExpenseUseCase(this._gastoPort);
+
+  Future<GastoEntity> execute(GastoEntity gasto) {
+    return _gastoPort.createExpense(gasto);
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\delete_expense_usecase.dart ===
+// application/usecases/delete_expense_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” eliminar un gasto.
+// Correlacionado con DELETE /api/v1/gastos/:id
+
+import '../../domain/ports/gasto_port.dart';
+
+class DeleteExpenseUseCase {
+  final GastoPort _gastoPort;
+  DeleteExpenseUseCase(this._gastoPort);
+
+  Future<void> execute(int id) => _gastoPort.deleteExpense(id);
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\get_expenses_by_category_usecase.dart ===
+// application/usecases/get_expenses_by_category_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” gastos agrupados por categorÃ­a.
+// Correlacionado con GET /api/v1/gastos/reportes/categorias?mes=&anio=
+
+import '../../domain/entities/gasto_categoria_entity.dart';
+import '../../domain/ports/gasto_port.dart';
+
+class GetExpensesByCategoryUseCase {
+  final GastoPort _gastoPort;
+  GetExpensesByCategoryUseCase(this._gastoPort);
+
+  Future<List<GastoCategoriaEntity>> execute(int mes, int anio) {
+    return _gastoPort.getExpensesByCategory(mes, anio);
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\get_month_summary_usecase.dart ===
+// application/usecases/get_month_summary_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” obtener resumen del mes.
+// Correlacionado con GET /api/v1/gastos/reportes/resumen?mes=&anio=
+
+import '../../domain/entities/resumen_mes_entity.dart';
+import '../../domain/ports/gasto_port.dart';
+
+class GetMonthSummaryUseCase {
+  final GastoPort _gastoPort;
+  GetMonthSummaryUseCase(this._gastoPort);
+
+  Future<ResumenMesEntity> execute(int mes, int anio) {
+    return _gastoPort.getMonthSummary(mes, anio);
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\list_budgets_usecase.dart ===
+// application/usecases/list_budgets_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” listar presupuestos del mes.
+// Correlacionado con GET /api/v1/presupuestos?mes=&anio=
+
+import '../../domain/entities/presupuesto_entity.dart';
+import '../../domain/ports/presupuesto_port.dart';
+
+class ListBudgetsUseCase {
+  final PresupuestoPort _presupuestoPort;
+  ListBudgetsUseCase(this._presupuestoPort);
+
+  Future<List<PresupuestoEntity>> execute(int mes, int anio) {
+    return _presupuestoPort.listBudgets(mes, anio);
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\list_categories_usecase.dart ===
+// application/usecases/list_categories_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” listar categorÃ­as del usuario.
+// Correlacionado con GET /api/v1/categorias
+
+import '../../domain/entities/categoria_entity.dart';
+import '../../domain/ports/categoria_port.dart';
+
+class ListCategoriesUseCase {
+  final CategoriaPort _categoriaPort;
+  ListCategoriesUseCase(this._categoriaPort);
+
+  Future<List<CategoriaEntity>> execute() {
+    return _categoriaPort.listCategories();
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\list_expenses_usecase.dart ===
+// application/usecases/list_expenses_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” listar gastos con filtros opcionales.
+// Correlacionado con GET /api/v1/gastos?mes=&anio=&tipo=&limite=&pagina=
+
+import '../../domain/entities/gasto_entity.dart';
+import '../../domain/ports/gasto_port.dart';
+
+class ListExpensesUseCase {
+  final GastoPort _gastoPort;
+  ListExpensesUseCase(this._gastoPort);
+
+  Future<List<GastoEntity>> execute({
+    int? mes,
+    int? anio,
+    String? tipo,
+    int? limite,
+    int? pagina,
+  }) {
+    return _gastoPort.listExpenses(
+      mes: mes,
+      anio: anio,
+      tipo: tipo,
+      limite: limite,
+      pagina: pagina,
+    );
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\save_budget_usecase.dart ===
+// application/usecases/save_budget_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” guardar o actualizar un presupuesto.
+// Correlacionado con POST /api/v1/presupuestos (ON CONFLICT â†’ upsert)
+
+import '../../domain/ports/presupuesto_port.dart';
+
+class SaveBudgetUseCase {
+  final PresupuestoPort _presupuestoPort;
+  SaveBudgetUseCase(this._presupuestoPort);
+
+  Future<void> execute({
+    required int categoriaId,
+    required int mes,
+    required int anio,
+    required double montoLimite,
+  }) {
+    return _presupuestoPort.saveBudget(
+      categoriaId: categoriaId,
+      mes: mes,
+      anio: anio,
+      montoLimite: montoLimite,
+    );
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\update_expense_usecase.dart ===
+// application/usecases/update_expense_usecase.dart
+// SOLID-SRP: Ãºnica responsabilidad â€” actualizar un gasto existente.
+// Correlacionado con PUT /api/v1/gastos/:id
+
+import '../../domain/entities/gasto_entity.dart';
+import '../../domain/ports/gasto_port.dart';
+
+class UpdateExpenseUseCase {
+  final GastoPort _gastoPort;
+  UpdateExpenseUseCase(this._gastoPort);
+
+  Future<GastoEntity> execute(int id, GastoEntity gasto) {
+    return _gastoPort.updateExpense(id, gasto);
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\application\usecases\gasto_recurrente_usecases.dart ===
+// application/usecases/gasto_recurrente_usecases.dart
+import '../../domain/entities/gasto_recurrente_entity.dart';
+import '../../domain/ports/gasto_recurrente_port.dart';
+
+class ListarGastosRecurrentesUseCase {
+  final GastoRecurrentePort _port;
+  ListarGastosRecurrentesUseCase(this._port);
+  Future<List<GastoRecurrenteEntity>> execute() => _port.getAll();
+}
+
+class CrearGastoRecurrenteUseCase {
+  final GastoRecurrentePort _port;
+  CrearGastoRecurrenteUseCase(this._port);
+  Future<({GastoRecurrenteEntity regla, int generados})> execute({
+    required int categoriaId,
+    required double monto,
+    required String descripcion,
+    required String tipo,
+    required String frecuencia,
+    required String fechaInicio,
+    String? fechaFin,
+  }) =>
+      _port.create(
+        categoriaId: categoriaId,
+        monto: monto,
+        descripcion: descripcion,
+        tipo: tipo,
+        frecuencia: frecuencia,
+        fechaInicio: fechaInicio,
+        fechaFin: fechaFin,
+      );
+}
+
+class ActualizarGastoRecurrenteUseCase {
+  final GastoRecurrentePort _port;
+  ActualizarGastoRecurrenteUseCase(this._port);
+  Future<GastoRecurrenteEntity> execute(int id, Map<String, dynamic> campos) =>
+      _port.update(id, campos);
+}
+
+class EliminarGastoRecurrenteUseCase {
+  final GastoRecurrentePort _port;
+  EliminarGastoRecurrenteUseCase(this._port);
+  Future<void> execute(int id) => _port.delete(id);
+}
+
+class ProcesarGastosRecurrentesUseCase {
+  final GastoRecurrentePort _port;
+  ProcesarGastosRecurrentesUseCase(this._port);
+  Future<int> execute() => _port.procesar();
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\ports\categoria_port.dart ===
+// domain/ports/categoria_port.dart
+// GET  /api/v1/categorias
+// POST /api/v1/categorias
+
+import '../entities/categoria_entity.dart';
+
+abstract class CategoriaPort {
+  Future<List<CategoriaEntity>> listCategories();
+  Future<CategoriaEntity> createCategory(CategoriaEntity categoria);
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\ports\gasto_port.dart ===
+// domain/ports/gasto_port.dart
+// GET    /api/v1/gastos?mes=&anio=&tipo=&limite=&pagina=
+// POST   /api/v1/gastos
+// PUT    /api/v1/gastos/:id
+// DELETE /api/v1/gastos/:id
+// GET    /api/v1/gastos/reportes/resumen?mes=&anio=
+// GET    /api/v1/gastos/reportes/categorias?mes=&anio=
+// GET    /api/v1/gastos/reportes/comparacion
+
+import '../entities/gasto_entity.dart';
+import '../entities/resumen_mes_entity.dart';
+import '../entities/gasto_categoria_entity.dart';
+import '../entities/comparacion_mensual_entity.dart';
+
+abstract class GastoPort {
+  Future<List<GastoEntity>> listExpenses({
+    int? mes,
+    int? anio,
+    String? tipo,
+    int? limite,
+    int? pagina,
+  });
+  Future<GastoEntity> createExpense(GastoEntity gasto);
+  Future<GastoEntity> updateExpense(int id, GastoEntity gasto);
+  Future<void> deleteExpense(int id);
+  Future<ResumenMesEntity> getMonthSummary(int mes, int anio);
+  Future<List<GastoCategoriaEntity>> getExpensesByCategory(int mes, int anio);
+  Future<List<ComparacionMensualEntity>> getMonthlyComparison();
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\ports\presupuesto_port.dart ===
+// domain/ports/presupuesto_port.dart
+// GET  /api/v1/presupuestos?mes=&anio=
+// POST /api/v1/presupuestos  (upsert con ON CONFLICT)
+
+import '../entities/presupuesto_entity.dart';
+
+abstract class PresupuestoPort {
+  Future<List<PresupuestoEntity>> listBudgets(int mes, int anio);
+  Future<void> saveBudget({
+    required int categoriaId,
+    required int mes,
+    required int anio,
+    required double montoLimite,
+  });
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\ports\gasto_recurrente_port.dart ===
+// domain/ports/gasto_recurrente_port.dart
+import '../entities/gasto_recurrente_entity.dart';
+
+abstract class GastoRecurrentePort {
+  Future<List<GastoRecurrenteEntity>> getAll();
+
+  /// Crea la regla. `generados` = movimientos que ya tocaban y se registraron al crearla.
+  Future<({GastoRecurrenteEntity regla, int generados})> create({
+    required int categoriaId,
+    required double monto,
+    required String descripcion,
+    required String tipo,
+    required String frecuencia,
+    required String fechaInicio,
+    String? fechaFin,
+  });
+
+  /// `campos` usa los nombres del backend (monto, frecuencia, activo, fecha_fin...).
+  Future<GastoRecurrenteEntity> update(int id, Map<String, dynamic> campos);
+
+  Future<void> delete(int id);
+
+  /// Registra los movimientos vencidos. Devuelve cuÃ¡ntos creÃ³.
+  Future<int> procesar();
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\entities\categoria_entity.dart ===
+// domain/entities/categoria_entity.dart
+// Correlacionada con categoria.pg.repository.js del backend.
+// Backend retorna: { id, nombre, icono, color, tipo }
+
+class CategoriaEntity {
+  final int id;
+  final String nombre;
+  final String icono;
+  final String color;
+  final String tipo; // 'gasto' | 'ingreso'
+
+  const CategoriaEntity({
+    required this.id,
+    required this.nombre,
+    required this.icono,
+    required this.color,
+    required this.tipo,
+  });
+
+  factory CategoriaEntity.fromJson(Map<String, dynamic> json) {
+    return CategoriaEntity(
+      id: json['id'] ?? 0,
+      nombre: json['nombre'] ?? '',
+      icono: json['icono'] ?? 'ðŸ“¦',
+      color: json['color'] ?? '#1A7A3C',
+      tipo: json['tipo'] ?? 'gasto',
+    );
+  }
+
+  // Body para POST /api/v1/categorias
+  Map<String, dynamic> toJson() => {
+    'nombre': nombre,
+    'icono': icono,
+    'color': color,
+    'tipo': tipo,
+  };
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\entities\gasto_categoria_entity.dart ===
+// domain/entities/gasto_categoria_entity.dart
+// Query retorna: { nombre, icono, color, total }
+
+class GastoCategoriaEntity {
+  final String nombre;
+  final String icono;
+  final String color;
+  final double total;
+
+  const GastoCategoriaEntity({
+    required this.nombre,
+    required this.icono,
+    required this.color,
+    required this.total,
+  });
+
+  factory GastoCategoriaEntity.fromJson(Map<String, dynamic> json) {
+    return GastoCategoriaEntity(
+      nombre: json['nombre'] ?? '',
+      icono: json['icono'] ?? 'ðŸ“¦',
+      color: json['color'] ?? '#1A7A3C',
+      total: double.tryParse(json['total']?.toString() ?? '0') ?? 0,
+    );
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\entities\gasto_entity.dart ===
+// domain/entities/gasto_entity.dart
+// Correlacionada con gasto.entity.js del backend.
+// Backend retorna en listar:
+// { id, monto, descripcion, fecha, tipo, categoria, icono, color }
+// Backend recibe en crear:
+// { categoria_id, monto, descripcion, fecha, tipo }
+
+class GastoEntity {
+  final int id;
+  final int? userId;
+  final int? categoriaId;
+  final double monto;
+  final String descripcion;
+  final DateTime fecha;
+  final String tipo; // 'gasto' | 'ingreso'
+  final String? categoria;
+  final String? icono;
+  final String? color;
+
+  const GastoEntity({
+    required this.id,
+    required this.monto,
+    required this.descripcion,
+    required this.fecha,
+    required this.tipo,
+    this.userId,
+    this.categoriaId,
+    this.categoria,
+    this.icono,
+    this.color,
+  });
+
+  bool get esGasto => tipo == 'gasto';
+  bool get esIngreso => tipo == 'ingreso';
+
+  factory GastoEntity.fromJson(Map<String, dynamic> json) {
+    return GastoEntity(
+      id: json['id'] ?? 0,
+      userId: json['user_id'],
+      categoriaId: json['categoria_id'],
+      monto: double.tryParse(json['monto'].toString()) ?? 0,
+      descripcion: json['descripcion'] ?? '',
+      fecha: DateTime.tryParse(json['fecha'].toString()) ?? DateTime.now(),
+      tipo: json['tipo'] ?? 'gasto',
+      categoria: json['categoria'] ?? '',
+      icono: json['icono'] ?? 'ðŸ“¦',
+      color: json['color'] ?? '#1A7A3C',
+    );
+  }
+
+  // Body para POST /api/v1/gastos
+  Map<String, dynamic> toCreateJson() => {
+        'categoria_id': categoriaId,
+        'monto': monto,
+        'descripcion': descripcion,
+        'fecha': fecha.toIso8601String().split('T')[0],
+        'tipo': tipo,
+      };
+
+  // Body para PUT /api/v1/gastos/:id
+  Map<String, dynamic> toUpdateJson() => {
+        if (categoriaId != null) 'categoria_id': categoriaId,
+        'monto': monto,
+        'descripcion': descripcion,
+        'fecha': fecha.toIso8601String().split('T')[0],
+        'tipo': tipo,
+      };
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\entities\presupuesto_entity.dart ===
+// domain/entities/presupuesto_entity.dart
+// Query retorna: { id, nombre, icono, color, monto_limite, gastado }
+
+class PresupuestoEntity {
+  final int id;
+  final String nombre;
+  final String icono;
+  final String color;
+  final double montoLimite;
+  final double gastado;
+
+  const PresupuestoEntity({
+    required this.id,
+    required this.nombre,
+    required this.icono,
+    required this.color,
+    required this.montoLimite,
+    required this.gastado,
+  });
+
+  double get porcentaje =>
+      montoLimite > 0 ? (gastado / montoLimite).clamp(0.0, 1.0) : 0;
+
+  bool get overBudget => gastado > montoLimite;
+
+  /// ProporciÃ³n real gastado/lÃ­mite (puede pasar de 1.0).
+  double get ratio => montoLimite > 0 ? gastado / montoLimite : 0;
+
+  /// Porcentaje usado, redondeado hacia abajo (ej. 84.9 % -> 84).
+  int get porcentajeEntero => (ratio * 100).floor();
+
+  /// 0 = normal, 1 = aviso (desde 80 %), 2 = superado (desde 100 %).
+  int get nivel => ratio >= 1 ? 2 : (ratio >= 0.8 ? 1 : 0);
+
+  factory PresupuestoEntity.fromJson(Map<String, dynamic> json) {
+    return PresupuestoEntity(
+      id: json['id'] ?? 0,
+      nombre: json['nombre'] ?? '',
+      icono: json['icono'] ?? 'ðŸ“¦',
+      color: json['color'] ?? '#1A7A3C',
+      montoLimite:
+          double.tryParse(json['monto_limite']?.toString() ?? '0') ?? 0,
+      gastado: double.tryParse(json['gastado']?.toString() ?? '0') ?? 0,
+    );
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\entities\resumen_mes_entity.dart ===
+// domain/entities/resumen_mes_entity.dart
+// El backend retorna: { ingresos, gastos, balance }
+
+class ResumenMesEntity {
+  final double ingresos;
+  final double gastos;
+  final double balance;
+
+  const ResumenMesEntity({
+    required this.ingresos,
+    required this.gastos,
+    required this.balance,
+  });
+
+  double get savingsPercent => ingresos > 0 ? (balance / ingresos) * 100 : 0;
+
+  factory ResumenMesEntity.fromJson(Map<String, dynamic> json) {
+    return ResumenMesEntity(
+      ingresos: double.tryParse(json['ingresos']?.toString() ?? '0') ?? 0,
+      gastos: double.tryParse(json['gastos']?.toString() ?? '0') ?? 0,
+      balance: double.tryParse(json['balance']?.toString() ?? '0') ?? 0,
+    );
+  }
+}
+
+
+=== ARCHIVO: D:\HERN\Nueva carpeta\FRONTEND_-FINANSYS-main\lib\domain\entities\gasto_recurrente_entity.dart ===
+// domain/entities/gasto_recurrente_entity.dart
+// Regla que genera movimientos cada semana / mes / aÃ±o.
+// Backend: { id, categoria_id, categoria, icono, color, monto, descripcion, tipo,
+//            frecuencia, fecha_inicio, proxima_fecha, fecha_fin, activo }  (fechas 'YYYY-MM-DD')
+
+class GastoRecurrenteEntity {
+  final int id;
+  final int categoriaId;
+  final String categoria;
+  final String icono;
+  final String color;
+  final double monto;
+  final String descripcion;
+  final String tipo; // 'gasto' | 'ingreso'
+  final String frecuencia; // 'semanal' | 'mensual' | 'anual'
+  final DateTime fechaInicio;
+  final DateTime proximaFecha;
+  final DateTime? fechaFin;
+  final bool activo;
+
+  const GastoRecurrenteEntity({
+    required this.id,
+    required this.categoriaId,
+    required this.categoria,
+    required this.icono,
+    required this.color,
+    required this.monto,
+    required this.descripcion,
+    required this.tipo,
+    required this.frecuencia,
+    required this.fechaInicio,
+    required this.proximaFecha,
+    required this.fechaFin,
+    required this.activo,
+  });
+
+  bool get esGasto => tipo == 'gasto';
+
+  static DateTime? _fecha(dynamic v) =>
+      v == null ? null : DateTime.tryParse(v.toString());
+
+  factory GastoRecurrenteEntity.fromJson(Map<String, dynamic> json) {
+    return GastoRecurrenteEntity(
+      id: json['id'] ?? 0,
+      categoriaId: json['categoria_id'] ?? 0,
+      categoria: json['categoria'] ?? '',
+      icono: json['icono'] ?? 'ðŸ“¦',
+      color: json['color'] ?? '#1A7A3C',
+      monto: double.tryParse(json['monto']?.toString() ?? '0') ?? 0,
+      descripcion: json['descripcion'] ?? '',
+      tipo: json['tipo'] ?? 'gasto',
+      frecuencia: json['frecuencia'] ?? 'mensual',
+      fechaInicio: _fecha(json['fecha_inicio']) ?? DateTime.now(),
+      proximaFecha: _fecha(json['proxima_fecha']) ?? DateTime.now(),
+      fechaFin: _fecha(json['fecha_fin']),
+      activo: json['activo'] ?? true,
+    );
+  }
+}

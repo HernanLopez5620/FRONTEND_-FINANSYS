@@ -87,4 +87,23 @@ class AdminApiAdapter implements AdminPort {
 
     return LogsPage.fromJson(res);
   }
+
+  @override
+  Future<EstadisticasAdmin> getEstadisticas({
+    int dias = 30,
+  }) async {
+    final path = _conQuery(
+      '/admin/estadisticas',
+      {'dias': '$dias'},
+    );
+
+    final res = await _http.get(
+      path,
+      requiresAuth: true,
+    );
+
+    return EstadisticasAdmin.fromJson(
+      res['estadisticas'] as Map<String, dynamic>,
+    );
+  }
 }

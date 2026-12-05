@@ -14,6 +14,7 @@ import '../providers/admin_logs_controller.dart';
 import '../providers/admin_provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/inactividad_overlay.dart';
+import 'admin_estadisticas_tab.dart';
 
 final _fechaHora = DateFormat('dd/MM/yyyy HH:mm:ss');
 final _fechaCorta = DateFormat('dd/MM HH:mm:ss');
@@ -65,7 +66,7 @@ class _AdminPageState extends State<AdminPage>
   @override
   void initState() {
     super.initState();
-    _tab = TabController(length: 3, vsync: this);
+    _tab = TabController(length: 4, vsync: this);
     _admin = context.read<AdminProvider>();
     WidgetsBinding.instance.addPostFrameCallback((_) => _admin.cargarTodo());
   }
@@ -105,6 +106,9 @@ class _AdminPageState extends State<AdminPage>
                   icon: const Icon(Icons.dashboard_outlined),
                   text: context.l10n.adminTabSummary),
               Tab(
+                  icon: const Icon(Icons.insights_rounded),
+                  text: context.l10n.adminTabStats),
+              Tab(
                   icon: const Icon(Icons.people_outline_rounded),
                   text: context.l10n.adminTabUsers),
               Tab(
@@ -117,6 +121,7 @@ class _AdminPageState extends State<AdminPage>
           controller: _tab,
           children: const [
             _ResumenTab(),
+            AdminEstadisticasTab(),
             _UsuariosTab(),
             AdminLogsView(mostrarUsuario: true),
           ],

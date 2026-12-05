@@ -1487,4 +1487,103 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get importErrUnknownCategory => 'categoria não encontrada';
+
+  @override
+  String get adminTabStats => 'Estatísticas';
+
+  @override
+  String get adminStatsLoadError => 'Não foi possível carregar as estatísticas';
+
+  @override
+  String adminStatsRangeDays(int n) {
+    return '$n dias';
+  }
+
+  @override
+  String get adminStatsSectionTraffic => 'Uso do aplicativo';
+
+  @override
+  String get adminStatsSectionMovements => 'Movimentações';
+
+  @override
+  String get adminStatsSectionSessions => 'Tempo de sessão';
+
+  @override
+  String get adminStatsNewUsersWeek => 'Novos usuários por semana';
+
+  @override
+  String get adminStatsActivityDay => 'Atividade por dia';
+
+  @override
+  String get adminStatsActivitySubtitle => 'Requisições ao servidor';
+
+  @override
+  String get adminStatsErrorsDay => 'Erros por dia';
+
+  @override
+  String get adminStatsErrorsSubtitle => 'Requisições que falharam';
+
+  @override
+  String adminStatsTipWeek(String date, int n) {
+    return 'Semana de $date: $n';
+  }
+
+  @override
+  String adminStatsTipDay(String date, int n) {
+    return '$date: $n';
+  }
+
+  @override
+  String get adminStatsTotalMovements => 'Movimentações registradas';
+
+  @override
+  String get adminStatsExpensesCount => 'Despesas';
+
+  @override
+  String get adminStatsIncomeCount => 'Receitas';
+
+  @override
+  String get adminStatsExpensesAmount => 'Total gasto';
+
+  @override
+  String get adminStatsIncomeAmount => 'Total recebido';
+
+  @override
+  String get adminStatsTopCategories => 'Categorias mais usadas';
+
+  @override
+  String get adminStatsNoData => 'Sem dados neste período';
+
+  @override
+  String adminStatsMovementsShort(int n) {
+    return '$n mov.';
+  }
+
+  @override
+  String adminStatsMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get adminStatsAvgSession => 'Média por sessão';
+
+  @override
+  String get adminStatsSessionsCount => 'Sessões';
+
+  @override
+  String get adminStatsSessionByUser => 'Tempo de sessão por usuário';
+
+  @override
+  String get adminStatsSessionByUserSubtitle =>
+      'Os 10 com mais tempo no período';
+
+  @override
+  String adminStatsUserSessionsLine(String total, int sesiones, String prom) {
+    return '$total · $sesiones sess. · méd. $prom min';
+  }
+
+  @override
+  String adminStatsSessionNote(int min) {
+    return 'É uma estimativa baseada na atividade registrada: se passarem mais de $min minutos sem atividade, conta-se uma nova sessão. Sessões de uma única ação não têm duração mensurável e ficam fora da média.';
+  }
 }

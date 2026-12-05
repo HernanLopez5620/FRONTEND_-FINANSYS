@@ -734,5 +734,94 @@
   "importErrFutureDate": "data futura",
   "importErrInvalidAmount": "valor inválido",
   "importErrInvalidType": "tipo inválido",
-  "importErrUnknownCategory": "categoria não encontrada"
+  "importErrUnknownCategory": "categoria não encontrada",
+  "adminTabStats": "Estatísticas",
+  "adminStatsLoadError": "Não foi possível carregar as estatísticas",
+  "adminStatsRangeDays": "{n} dias",
+  "@adminStatsRangeDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsSectionTraffic": "Uso do aplicativo",
+  "adminStatsSectionMovements": "Movimentações",
+  "adminStatsSectionSessions": "Tempo de sessão",
+  "adminStatsNewUsersWeek": "Novos usuários por semana",
+  "adminStatsActivityDay": "Atividade por dia",
+  "adminStatsActivitySubtitle": "Requisições ao servidor",
+  "adminStatsErrorsDay": "Erros por dia",
+  "adminStatsErrorsSubtitle": "Requisições que falharam",
+  "adminStatsTipWeek": "Semana de {date}: {n}",
+  "@adminStatsTipWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsTipDay": "{date}: {n}",
+  "@adminStatsTipDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsTotalMovements": "Movimentações registradas",
+  "adminStatsExpensesCount": "Despesas",
+  "adminStatsIncomeCount": "Receitas",
+  "adminStatsExpensesAmount": "Total gasto",
+  "adminStatsIncomeAmount": "Total recebido",
+  "adminStatsTopCategories": "Categorias mais usadas",
+  "adminStatsNoData": "Sem dados neste período",
+  "adminStatsMovementsShort": "{n} mov.",
+  "@adminStatsMovementsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsMinutes": "{n} min",
+  "@adminStatsMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatsAvgSession": "Média por sessão",
+  "adminStatsSessionsCount": "Sessões",
+  "adminStatsSessionByUser": "Tempo de sessão por usuário",
+  "adminStatsSessionByUserSubtitle": "Os 10 com mais tempo no período",
+  "adminStatsUserSessionsLine": "{total} · {sesiones} sess. · méd. {prom} min",
+  "@adminStatsUserSessionsLine": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "sesiones": {
+        "type": "int"
+      },
+      "prom": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatsSessionNote": "É uma estimativa baseada na atividade registrada: se passarem mais de {min} minutos sem atividade, conta-se uma nova sessão. Sessões de uma única ação não têm duração mensurável e ficam fora da média.",
+  "@adminStatsSessionNote": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }

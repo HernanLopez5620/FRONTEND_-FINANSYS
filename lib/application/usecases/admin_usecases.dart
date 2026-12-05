@@ -47,3 +47,15 @@ class ListarLogsAdminUseCase {
     );
   }
 }
+
+class EstadisticasAdminUseCase {
+  final AdminPort _port;
+
+  EstadisticasAdminUseCase(this._port);
+
+  Future<EstadisticasAdmin> execute({
+    int dias = 30,
+  }) {
+    return _port.getEstadisticas(dias: dias);
+  }
+}

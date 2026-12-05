@@ -2739,6 +2739,174 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'categoría no encontrada'**
   String get importErrUnknownCategory;
+
+  /// No description provided for @adminTabStats.
+  ///
+  /// In es, this message translates to:
+  /// **'Estadísticas'**
+  String get adminTabStats;
+
+  /// No description provided for @adminStatsLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron cargar las estadísticas'**
+  String get adminStatsLoadError;
+
+  /// No description provided for @adminStatsRangeDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} días'**
+  String adminStatsRangeDays(int n);
+
+  /// No description provided for @adminStatsSectionTraffic.
+  ///
+  /// In es, this message translates to:
+  /// **'Uso de la aplicación'**
+  String get adminStatsSectionTraffic;
+
+  /// No description provided for @adminStatsSectionMovements.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos'**
+  String get adminStatsSectionMovements;
+
+  /// No description provided for @adminStatsSectionSessions.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo de sesión'**
+  String get adminStatsSectionSessions;
+
+  /// No description provided for @adminStatsNewUsersWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios nuevos por semana'**
+  String get adminStatsNewUsersWeek;
+
+  /// No description provided for @adminStatsActivityDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad por día'**
+  String get adminStatsActivityDay;
+
+  /// No description provided for @adminStatsActivitySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Peticiones al servidor'**
+  String get adminStatsActivitySubtitle;
+
+  /// No description provided for @adminStatsErrorsDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Errores por día'**
+  String get adminStatsErrorsDay;
+
+  /// No description provided for @adminStatsErrorsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Peticiones que fallaron'**
+  String get adminStatsErrorsSubtitle;
+
+  /// No description provided for @adminStatsTipWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana del {date}: {n}'**
+  String adminStatsTipWeek(String date, int n);
+
+  /// No description provided for @adminStatsTipDay.
+  ///
+  /// In es, this message translates to:
+  /// **'{date}: {n}'**
+  String adminStatsTipDay(String date, int n);
+
+  /// No description provided for @adminStatsTotalMovements.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos registrados'**
+  String get adminStatsTotalMovements;
+
+  /// No description provided for @adminStatsExpensesCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos'**
+  String get adminStatsExpensesCount;
+
+  /// No description provided for @adminStatsIncomeCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get adminStatsIncomeCount;
+
+  /// No description provided for @adminStatsExpensesAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Total gastado'**
+  String get adminStatsExpensesAmount;
+
+  /// No description provided for @adminStatsIncomeAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Total ingresado'**
+  String get adminStatsIncomeAmount;
+
+  /// No description provided for @adminStatsTopCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías más usadas'**
+  String get adminStatsTopCategories;
+
+  /// No description provided for @adminStatsNoData.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin datos en este período'**
+  String get adminStatsNoData;
+
+  /// No description provided for @adminStatsMovementsShort.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} mov.'**
+  String adminStatsMovementsShort(int n);
+
+  /// No description provided for @adminStatsMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} min'**
+  String adminStatsMinutes(String n);
+
+  /// No description provided for @adminStatsAvgSession.
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio por sesión'**
+  String get adminStatsAvgSession;
+
+  /// No description provided for @adminStatsSessionsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesiones'**
+  String get adminStatsSessionsCount;
+
+  /// No description provided for @adminStatsSessionByUser.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo de sesión por usuario'**
+  String get adminStatsSessionByUser;
+
+  /// No description provided for @adminStatsSessionByUserSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Los 10 con más tiempo en el período'**
+  String get adminStatsSessionByUserSubtitle;
+
+  /// No description provided for @adminStatsUserSessionsLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{total} · {sesiones} ses. · prom. {prom} min'**
+  String adminStatsUserSessionsLine(String total, int sesiones, String prom);
+
+  /// No description provided for @adminStatsSessionNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una estimación a partir de la actividad registrada: si pasan más de {min} minutos sin actividad, se cuenta una sesión nueva. Las sesiones de una sola acción no tienen duración medible y no entran en el promedio.'**
+  String adminStatsSessionNote(int min);
 }
 
 class _AppLocalizationsDelegate

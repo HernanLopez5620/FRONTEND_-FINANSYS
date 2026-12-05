@@ -6,6 +6,15 @@ int _toInt(dynamic value, [int defaultValue = 0]) {
   return int.tryParse('${value ?? ''}') ?? defaultValue;
 }
 
+double _toDouble(dynamic value, [double defaultValue = 0]) {
+  return double.tryParse('${value ?? ''}') ?? defaultValue;
+}
+
+// Fechas "yyyy-MM-dd" del servidor: se leen como día local, sin cambio de zona.
+DateTime _toDia(dynamic value) {
+  return DateTime.tryParse('${value ?? ''}') ?? DateTime.fromMillisecondsSinceEpoch(0);
+}
+
 DateTime? _toDate(dynamic value) {
   if (value == null) return null;
 
@@ -39,8 +48,8 @@ class AdminResumen {
       sesionesAbiertas: _toInt(json['sesiones_abiertas']),
       nuevos7d: _toInt(json['nuevos_7d']),
       activos24h: _toInt(json['activos_24h']),
-      requests24h: _toInt(json['requests24h']),
-      errores24h: _toInt(json['errores24h']),
+      requests24h: _toInt(json['requests_24h'] ?? json['requests24h']),
+      errores24h: _toInt(json['errores_24h'] ?? json['errores24h']),
     );
   }
 }
@@ -179,6 +188,184 @@ class LogsPage {
             ),
           )
           .toList(),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────
+// ESTADÍSTICAS PARA LAS GRÁFICAS DEL PANEL
+// ─────────────────────────────────────────────
+
+class SemanaUsuarios {
+  final DateTime semana; // lunes de esa semana
+  final int total;
+
+  const SemanaUsuarios({required this.semana, required this.total});
+
+  factory SemanaUsuarios.fromJson(Map<String, dynamic> json) {
+    return SemanaUsuarios(
+      semana: _toDia(json['semana']),
+      total: _toInt(json['total']),
+    );
+  }
+}
+
+class DiaActividad {
+  final DateTime dia;
+  final int peticiones;
+  final int errores;
+  final int usuariosActivos;
+
+  const DiaActividad({
+    required this.dia,
+    required this.peticiones,
+    required this.errores,
+    required this.usuariosActivos,
+  });
+
+  factory DiaActividad.fromJson(Map<String, dynamic> json) {
+    return DiaActividad(
+      dia: _toDia(json['dia']),
+      peticiones: _toInt(json['peticiones']),
+      errores: _toInt(json['errores']),
+      usuariosActivos: _toInt(json['usuarios_activos']),
+    );
+  }
+}
+
+class MovimientosAdmin {
+  final int total;
+  final int gastos;
+  final int ingresos;
+  final double montoGastos;
+  final double montoIngresos;
+
+  const MovimientosAdmin({
+    required this.total,
+    required this.gastos,
+    required this.ingresos,
+    required this.montoGastos,
+    required this.montoIngresos,
+  });
+
+  factory MovimientosAdmin.fromJson(Map<String, dynamic> json) {
+    return MovimientosAdmin(
+      total: _toInt(json['total']),
+      gastos: _toInt(json['gastos']),
+      ingresos: _toInt(json['ingresos']),
+      montoGastos: _toDouble(json['monto_gastos']),
+      montoIngresos: _toDouble(json['monto_ingresos']),
+    );
+  }
+}
+
+class CategoriaTop {
+  final String nombre;
+  final String icono;
+  final int movimientos;
+  final double monto;
+
+  const CategoriaTop({
+    required this.nombre,
+    required this.icono,
+    required this.movimientos,
+    required this.monto,
+  });
+
+  factory CategoriaTop.fromJson(Map<String, dynamic> json) {
+    return CategoriaTop(
+      nombre: json['nombre'] as String? ?? '',
+      icono: json['icono'] as String? ?? '',
+      movimientos: _toInt(json['movimientos']),
+      monto: _toDouble(json['monto']),
+    );
+  }
+}
+
+class SesionesResumen {
+  final int total;
+  final int medibles; // sesiones con más de una acción (tienen duración)
+  final double promedioMin;
+
+  const SesionesResumen({
+    required this.total,
+    required this.medibles,
+    required this.promedioMin,
+  });
+
+  factory SesionesResumen.fromJson(Map<String, dynamic> json) {
+    return SesionesResumen(
+      total: _toInt(json['total']),
+      medibles: _toInt(json['medibles']),
+      promedioMin: _toDouble(json['promedio_min']),
+    );
+  }
+}
+
+class SesionUsuario {
+  final int uid;
+  final String username;
+  final int sesiones;
+  final double minutosTotal;
+  final double promedioMin;
+
+  const SesionUsuario({
+    required this.uid,
+    required this.username,
+    required this.sesiones,
+    required this.minutosTotal,
+    required this.promedioMin,
+  });
+
+  factory SesionUsuario.fromJson(Map<String, dynamic> json) {
+    return SesionUsuario(
+      uid: _toInt(json['uid']),
+      username: json['username'] as String? ?? '',
+      sesiones: _toInt(json['sesiones']),
+      minutosTotal: _toDouble(json['minutos_total']),
+      promedioMin: _toDouble(json['promedio_min']),
+    );
+  }
+}
+
+class EstadisticasAdmin {
+  final int dias;
+  final int minutosInactividadSesion;
+  final List<SemanaUsuarios> usuariosPorSemana;
+  final List<DiaActividad> actividadPorDia;
+  final MovimientosAdmin movimientos;
+  final List<CategoriaTop> categoriasTop;
+  final SesionesResumen sesiones;
+  final List<SesionUsuario> sesionPorUsuario;
+
+  const EstadisticasAdmin({
+    required this.dias,
+    required this.minutosInactividadSesion,
+    required this.usuariosPorSemana,
+    required this.actividadPorDia,
+    required this.movimientos,
+    required this.categoriasTop,
+    required this.sesiones,
+    required this.sesionPorUsuario,
+  });
+
+  factory EstadisticasAdmin.fromJson(Map<String, dynamic> json) {
+    List<T> lista<T>(String clave, T Function(Map<String, dynamic>) f) {
+      final raw = json[clave] as List? ?? [];
+      return raw.map((e) => f(e as Map<String, dynamic>)).toList();
+    }
+
+    return EstadisticasAdmin(
+      dias: _toInt(json['dias'], 30),
+      minutosInactividadSesion: _toInt(json['minutos_inactividad_sesion'], 10),
+      usuariosPorSemana: lista('usuarios_por_semana', SemanaUsuarios.fromJson),
+      actividadPorDia: lista('actividad_por_dia', DiaActividad.fromJson),
+      movimientos: MovimientosAdmin.fromJson(
+          (json['movimientos'] as Map<String, dynamic>?) ?? const {}),
+      categoriasTop: lista('categorias_top', CategoriaTop.fromJson),
+      sesiones: SesionesResumen.fromJson(
+          (json['sesiones'] as Map<String, dynamic>?) ?? const {}),
+      sesionPorUsuario: lista('sesion_por_usuario', SesionUsuario.fromJson),
     );
   }
 }

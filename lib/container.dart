@@ -178,4 +178,6 @@ class Container {
   static final listarUsuariosAdminUseCase =
       ListarUsuariosAdminUseCase(_adminPort);
   static final listarLogsAdminUseCase = ListarLogsAdminUseCase(_adminPort);
+
+  static final estadisticasAdminUseCase = EstadisticasAdminUseCase(_adminPort);
 }

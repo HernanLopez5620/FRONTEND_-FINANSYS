@@ -540,5 +540,94 @@
   "importErrFutureDate": "future date",
   "importErrInvalidAmount": "invalid amount",
   "importErrInvalidType": "invalid type",
-  "importErrUnknownCategory": "category not found"
+  "importErrUnknownCategory": "category not found",
+  "adminTabStats": "Statistics",
+  "adminStatsLoadError": "Could not load the statistics",
+  "adminStatsRangeDays": "{n} days",
+  "@adminStatsRangeDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsSectionTraffic": "App usage",
+  "adminStatsSectionMovements": "Transactions",
+  "adminStatsSectionSessions": "Session time",
+  "adminStatsNewUsersWeek": "New users per week",
+  "adminStatsActivityDay": "Activity per day",
+  "adminStatsActivitySubtitle": "Requests to the server",
+  "adminStatsErrorsDay": "Errors per day",
+  "adminStatsErrorsSubtitle": "Requests that failed",
+  "adminStatsTipWeek": "Week of {date}: {n}",
+  "@adminStatsTipWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsTipDay": "{date}: {n}",
+  "@adminStatsTipDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsTotalMovements": "Transactions recorded",
+  "adminStatsExpensesCount": "Expenses",
+  "adminStatsIncomeCount": "Income",
+  "adminStatsExpensesAmount": "Total spent",
+  "adminStatsIncomeAmount": "Total earned",
+  "adminStatsTopCategories": "Most used categories",
+  "adminStatsNoData": "No data in this period",
+  "adminStatsMovementsShort": "{n} trans.",
+  "@adminStatsMovementsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsMinutes": "{n} min",
+  "@adminStatsMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatsAvgSession": "Average per session",
+  "adminStatsSessionsCount": "Sessions",
+  "adminStatsSessionByUser": "Session time per user",
+  "adminStatsSessionByUserSubtitle": "The 10 with the most time in the period",
+  "adminStatsUserSessionsLine": "{total} · {sesiones} sess. · avg {prom} min",
+  "@adminStatsUserSessionsLine": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "sesiones": {
+        "type": "int"
+      },
+      "prom": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatsSessionNote": "This is an estimate based on the recorded activity: if more than {min} minutes pass without activity, a new session is counted. Single-action sessions have no measurable length and are left out of the average.",
+  "@adminStatsSessionNote": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }
