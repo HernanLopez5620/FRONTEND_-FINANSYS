@@ -3,6 +3,7 @@
 
 import 'package:flutter/foundation.dart';
 import '../../container.dart';
+import '../../domain/entities/admin_archivo_entity.dart';
 import '../../domain/entities/admin_entities.dart';
 import '../errors/error_translator.dart';
 
@@ -24,6 +25,10 @@ class AdminProvider extends ChangeNotifier {
   String? _errorEstadisticas;
   int _genEstadisticas = 0; // descarta respuestas viejas al cambiar el rango
 
+  // Descarga de PDF / Excel ('pdf' o 'xlsx' mientras se genera; null si no hay descarga)
+  String? _descargando;
+  String? _errorDescarga;
+
   AdminResumen? get resumen => _resumen;
   List<AdminUsuario> get usuarios => _usuarios;
   String get busqueda => _busqueda;
@@ -36,6 +41,9 @@ class AdminProvider extends ChangeNotifier {
   int get dias => _dias;
   bool get cargandoEstadisticas => _cargandoEstadisticas;
   String? get errorEstadisticas => _errorEstadisticas;
+
+  String? get descargando => _descargando;
+  String? get errorDescarga => _errorDescarga;
 
   Future<void> cargarTodo() => Future.wait([
         cargarResumen(),
@@ -111,6 +119,28 @@ class AdminProvider extends ChangeNotifier {
     }
   }
 
+  /// Pide al servidor el PDF o Excel del rango actual. Devuelve el archivo,
+  /// o null si falló (el motivo queda en [errorDescarga]) o ya había una descarga en curso.
+  Future<AdminArchivo?> descargarEstadisticas({
+    required String formato,
+    required String idioma,
+  }) async {
+    if (_descargando != null) return null;
+    _descargando = formato;
+    _errorDescarga = null;
+    notifyListeners();
+    try {
+      return await Container.exportarEstadisticasAdminUseCase
+          .execute(formato: formato, dias: _dias, idioma: idioma);
+    } catch (e) {
+      _errorDescarga = ErrorTranslator.message(e);
+      return null;
+    } finally {
+      _descargando = null;
+      notifyListeners();
+    }
+  }
+
   /// Borra lo cargado (al salir del panel) para no mostrar datos viejos a otra cuenta.
   void limpiar() {
     _genUsuarios++;
@@ -126,6 +156,8 @@ class AdminProvider extends ChangeNotifier {
     _dias = 30;
     _errorEstadisticas = null;
     _cargandoEstadisticas = false;
+    _descargando = null;
+    _errorDescarga = null;
     notifyListeners();
   }
 }

@@ -52,6 +52,8 @@ import 'application/usecases/exportar_reporte_usecase.dart';
 import 'infrastructure/api/backup_api_adapter.dart';
 import 'application/usecases/descargar_backup_usecase.dart';
 import 'application/usecases/login_google_usecase.dart';
+import 'infrastructure/api/admin_export_api_adapter.dart';
+import 'application/usecases/exportar_estadisticas_admin_usecase.dart';
 
 class Container {
   static const bool useMock =
@@ -178,6 +180,10 @@ class Container {
   static final listarUsuariosAdminUseCase =
       ListarUsuariosAdminUseCase(_adminPort);
   static final listarLogsAdminUseCase = ListarLogsAdminUseCase(_adminPort);
-
   static final estadisticasAdminUseCase = EstadisticasAdminUseCase(_adminPort);
+
+  // Descarga de las estadísticas del panel (PDF / Excel con gráficas)
+  static final _adminExportPort = AdminExportApiAdapter(storage);
+  static final exportarEstadisticasAdminUseCase =
+      ExportarEstadisticasAdminUseCase(_adminExportPort);
 }

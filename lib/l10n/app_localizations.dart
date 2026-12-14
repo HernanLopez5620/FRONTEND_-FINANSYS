@@ -2907,6 +2907,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Es una estimación a partir de la actividad registrada: si pasan más de {min} minutos sin actividad, se cuenta una sesión nueva. Las sesiones de una sola acción no tienen duración medible y no entran en el promedio.'**
   String adminStatsSessionNote(int min);
+
+  /// No description provided for @adminStatsDownloadPdf.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar PDF'**
+  String get adminStatsDownloadPdf;
+
+  /// No description provided for @adminStatsDownloadExcel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar Excel'**
+  String get adminStatsDownloadExcel;
+
+  /// No description provided for @adminStatsDownloading.
+  ///
+  /// In es, this message translates to:
+  /// **'Generando…'**
+  String get adminStatsDownloading;
+
+  /// No description provided for @adminStatsDownloadTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Incluye las gráficas de los últimos {n} días'**
+  String adminStatsDownloadTooltip(int n);
+
+  /// No description provided for @adminStatsDownloadDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Descarga lista: {nombre}'**
+  String adminStatsDownloadDone(String nombre);
+
+  /// No description provided for @adminStatsDownloadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo generar el archivo. Inténtalo de nuevo.'**
+  String get adminStatsDownloadError;
 }
 
 class _AppLocalizationsDelegate

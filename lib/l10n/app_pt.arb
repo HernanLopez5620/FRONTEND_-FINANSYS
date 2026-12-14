@@ -823,5 +823,25 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adminStatsDownloadPdf": "Baixar PDF",
+  "adminStatsDownloadExcel": "Baixar Excel",
+  "adminStatsDownloading": "Gerando…",
+  "adminStatsDownloadTooltip": "Inclui os gráficos dos últimos {n} dias",
+  "@adminStatsDownloadTooltip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsDownloadDone": "Download pronto: {nombre}",
+  "@adminStatsDownloadDone": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatsDownloadError": "Não foi possível gerar o arquivo. Tente novamente."
 }

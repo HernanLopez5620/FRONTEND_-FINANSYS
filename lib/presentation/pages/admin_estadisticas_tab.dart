@@ -8,7 +8,9 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/entities/admin_entities.dart';
 import '../../l10n/l10n.dart';
+import '../../infrastructure/files/file_saver.dart';
 import '../components/charts/admin_charts.dart';
+import '../components/ui/app_toast.dart';
 import '../providers/admin_provider.dart';
 
 class AdminEstadisticasTab extends StatelessWidget {
@@ -52,7 +54,15 @@ class AdminEstadisticasTab extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _Rango(actual: a.dias, onChanged: a.cambiarDias),
+          Wrap(
+            spacing: 16,
+            runSpacing: 10,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _Rango(actual: a.dias, onChanged: a.cambiarDias),
+              const _BotonesDescarga(),
+            ],
+          ),
           const SizedBox(height: 16),
           _Seccion(
             titulo: context.l10n.adminStatsSectionTraffic,
@@ -247,6 +257,69 @@ class _Rango extends StatelessWidget {
             onSelected: (_) => onChanged(d),
           ),
       ],
+    );
+  }
+}
+
+/// Botones "Descargar PDF" y "Descargar Excel" (incluyen las gráficas del rango elegido).
+class _BotonesDescarga extends StatelessWidget {
+  const _BotonesDescarga();
+
+  Future<void> _descargar(BuildContext context, String formato) async {
+    final a = context.read<AdminProvider>();
+    final l10n = context.l10n;
+    final idioma = Localizations.localeOf(context).languageCode;
+
+    final archivo =
+        await a.descargarEstadisticas(formato: formato, idioma: idioma);
+    if (!context.mounted) return;
+
+    if (archivo == null) {
+      // Si ya había una descarga en curso no hay error que mostrar.
+      if (a.errorDescarga != null) {
+        AppToast.show(context, a.errorDescarga ?? l10n.adminStatsDownloadError,
+            type: ToastType.error);
+      }
+      return;
+    }
+    FileSaver.guardar(archivo.bytes, archivo.nombre, archivo.mime);
+    AppToast.show(context, l10n.adminStatsDownloadDone(archivo.nombre),
+        type: ToastType.success);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final a = context.watch<AdminProvider>();
+    final l10n = context.l10n;
+    final ocupado = a.descargando != null;
+
+    Widget boton(String formato, IconData icono, String texto) {
+      final generando = a.descargando == formato;
+      return OutlinedButton.icon(
+        onPressed: ocupado ? null : () => _descargar(context, formato),
+        icon: generando
+            ? const SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(icono, size: 18),
+        label: Text(generando ? l10n.adminStatsDownloading : texto),
+      );
+    }
+
+    return Tooltip(
+      message: l10n.adminStatsDownloadTooltip(a.dias),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          boton(
+              'pdf', Icons.picture_as_pdf_rounded, l10n.adminStatsDownloadPdf),
+          boton(
+              'xlsx', Icons.table_chart_rounded, l10n.adminStatsDownloadExcel),
+        ],
+      ),
     );
   }
 }

@@ -1585,4 +1585,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String adminStatsSessionNote(int min) {
     return 'Es una estimación a partir de la actividad registrada: si pasan más de $min minutos sin actividad, se cuenta una sesión nueva. Las sesiones de una sola acción no tienen duración medible y no entran en el promedio.';
   }
+
+  @override
+  String get adminStatsDownloadPdf => 'Descargar PDF';
+
+  @override
+  String get adminStatsDownloadExcel => 'Descargar Excel';
+
+  @override
+  String get adminStatsDownloading => 'Generando…';
+
+  @override
+  String adminStatsDownloadTooltip(int n) {
+    return 'Incluye las gráficas de los últimos $n días';
+  }
+
+  @override
+  String adminStatsDownloadDone(String nombre) {
+    return 'Descarga lista: $nombre';
+  }
+
+  @override
+  String get adminStatsDownloadError =>
+      'No se pudo generar el archivo. Inténtalo de nuevo.';
 }
