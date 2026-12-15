@@ -33,6 +33,7 @@ class ListarLogsAdminUseCase {
 
   Future<LogsPage> execute({
     int? uid,
+    String? q,
     String? metodo,
     bool soloErrores = false,
     int page = 1,
@@ -40,6 +41,7 @@ class ListarLogsAdminUseCase {
   }) {
     return _port.getLogs(
       uid: uid,
+      q: q,
       metodo: metodo,
       soloErrores: soloErrores,
       page: page,

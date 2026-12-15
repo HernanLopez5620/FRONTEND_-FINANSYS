@@ -64,6 +64,7 @@ class AdminApiAdapter implements AdminPort {
   @override
   Future<LogsPage> getLogs({
     int? uid,
+    String? q,
     String? metodo,
     bool soloErrores = false,
     int page = 1,
@@ -73,6 +74,7 @@ class AdminApiAdapter implements AdminPort {
       '/admin/logs',
       {
         if (uid != null) 'uid': '$uid',
+        if (q != null && q.isNotEmpty) 'q': q,
         if (metodo != null) 'metodo': metodo,
         if (soloErrores) 'errores': 'true',
         'page': '$page',

@@ -2943,6 +2943,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se pudo generar el archivo. Inténtalo de nuevo.'**
   String get adminStatsDownloadError;
+
+  /// No description provided for @adminLogsSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre, usuario o correo'**
+  String get adminLogsSearchHint;
+
+  /// No description provided for @adminLogsNoResults.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna actividad coincide con la búsqueda'**
+  String get adminLogsNoResults;
 }
 
 class _AppLocalizationsDelegate

@@ -14,8 +14,10 @@ abstract class AdminPort {
     String? q,
   });
 
+  /// [q] busca por nombre, usuario o correo de quien hizo la acción.
   Future<LogsPage> getLogs({
     int? uid,
+    String? q,
     String? metodo,
     bool soloErrores = false,
     int page = 1,

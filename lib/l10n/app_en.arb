@@ -649,5 +649,7 @@
       }
     }
   },
-  "adminStatsDownloadError": "Could not generate the file. Please try again."
+  "adminStatsDownloadError": "Could not generate the file. Please try again.",
+  "adminLogsSearchHint": "Search by name, username or email",
+  "adminLogsNoResults": "No activity matches your search"
 }

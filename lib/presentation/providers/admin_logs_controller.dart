@@ -3,6 +3,7 @@
 // Cada vista de logs crea el suyo, así la pestaña "Actividad" y el detalle de un
 // usuario pueden convivir sin pisarse los filtros.
 
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import '../../container.dart';
 import '../../domain/entities/admin_entities.dart';
@@ -10,6 +11,9 @@ import '../errors/error_translator.dart';
 
 class LogsController extends ChangeNotifier {
   static const _porPagina = 30;
+
+  // Espera a que el administrador deje de escribir antes de buscar.
+  static const _esperaBusqueda = Duration(milliseconds: 400);
 
   final int? uid;
   LogsController({this.uid});
@@ -21,6 +25,8 @@ class LogsController extends ChangeNotifier {
   String? _error;
   String? _metodo;
   bool _soloErrores = false;
+  String _busqueda = ''; // nombre, usuario o correo de la persona
+  Timer? _temporizador;
   int _gen = 0; // descarta respuestas viejas al cambiar filtros
 
   List<LogEntry> get logs => _logs;
@@ -29,6 +35,7 @@ class LogsController extends ChangeNotifier {
   String? get error => _error;
   String? get metodo => _metodo;
   bool get soloErrores => _soloErrores;
+  String get busqueda => _busqueda;
   bool get hayMas => _logs.length < _total;
 
   void setMetodo(String? m) {
@@ -41,6 +48,17 @@ class LogsController extends ChangeNotifier {
     if (_soloErrores == v) return;
     _soloErrores = v;
     cargar();
+  }
+
+  /// Filtra por persona (nombre, usuario o correo). Busca al dejar de escribir.
+  void setBusqueda(String texto) {
+    _temporizador?.cancel();
+    _temporizador = Timer(_esperaBusqueda, () {
+      final limpio = texto.trim();
+      if (limpio == _busqueda) return;
+      _busqueda = limpio;
+      cargar();
+    });
   }
 
   /// Vuelve a la primera página con los filtros actuales.
@@ -60,6 +78,7 @@ class LogsController extends ChangeNotifier {
     try {
       final res = await Container.listarLogsAdminUseCase.execute(
         uid: uid,
+        q: _busqueda.isEmpty ? null : _busqueda,
         metodo: _metodo,
         soloErrores: _soloErrores,
         page: pagina,
@@ -78,5 +97,11 @@ class LogsController extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  @override
+  void dispose() {
+    _temporizador?.cancel();
+    super.dispose();
   }
 }

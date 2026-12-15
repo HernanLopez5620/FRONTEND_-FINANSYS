@@ -1609,4 +1609,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get adminStatsDownloadError =>
       'Não foi possível gerar o arquivo. Tente novamente.';
+
+  @override
+  String get adminLogsSearchHint => 'Buscar por nome, usuário ou e-mail';
+
+  @override
+  String get adminLogsNoResults => 'Nenhuma atividade corresponde à busca';
 }

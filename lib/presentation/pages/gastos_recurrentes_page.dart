@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../core/utils/formatters.dart';
-import '../../domain/entities/categoria_entity.dart';
 import '../../domain/entities/gasto_recurrente_entity.dart';
 import '../../l10n/l10n.dart';
 import '../components/ui/app_empty_state.dart';
@@ -218,7 +217,8 @@ class _RecurrenteFormState extends State<_RecurrenteForm> {
   final _descCtrl = TextEditingController();
   String _tipo = 'gasto';
   String _frecuencia = 'mensual';
-  CategoriaEntity? _categoria;
+  int?
+      _categoriaId; // se guarda el id (no el objeto) para que sobreviva a recargas de la lista
   DateTime _inicio = DateTime.now();
   DateTime? _fin;
   bool _saving = false;
@@ -252,7 +252,7 @@ class _RecurrenteFormState extends State<_RecurrenteForm> {
 
   Future<void> _guardar() async {
     final monto = double.tryParse(_montoCtrl.text.replaceAll(',', '.'));
-    if (monto == null || monto <= 0 || _categoria == null) {
+    if (monto == null || monto <= 0 || _categoriaId == null) {
       setState(() => _error = context.l10n.recurInvalidForm);
       return;
     }
@@ -262,7 +262,7 @@ class _RecurrenteFormState extends State<_RecurrenteForm> {
     });
     final p = context.read<GastoRecurrenteProvider>();
     final generados = await p.crear(
-      categoriaId: _categoria!.id,
+      categoriaId: _categoriaId!,
       monto: monto,
       descripcion: _descCtrl.text.trim(),
       tipo: _tipo,
@@ -283,7 +283,11 @@ class _RecurrenteFormState extends State<_RecurrenteForm> {
 
   @override
   Widget build(BuildContext context) {
-    final cats = context.watch<CategoriaProvider>().categorias;
+    final catProvider = context.watch<CategoriaProvider>();
+    // Solo las categorías del tipo elegido (igual que el formulario de movimientos).
+    final cats = catProvider.categorias
+        .where((c) => c.tipo == _tipo || c.tipo == 'ahorro')
+        .toList();
     final cs = Theme.of(context).colorScheme;
     final l = context.l10n;
 
@@ -312,7 +316,11 @@ class _RecurrenteFormState extends State<_RecurrenteForm> {
                     value: 'ingreso', label: Text(l.gastosFilterIncome)),
               ],
               selected: {_tipo},
-              onSelectionChanged: (s) => setState(() => _tipo = s.first),
+              onSelectionChanged: (s) => setState(() {
+                _tipo = s.first;
+                _categoriaId =
+                    null; // la categoría elegida puede ser del otro tipo
+              }),
             ),
             const SizedBox(height: 14),
             TextField(
@@ -333,18 +341,42 @@ class _RecurrenteFormState extends State<_RecurrenteForm> {
                   labelText: l.recurDescription, counterText: ''),
             ),
             const SizedBox(height: 10),
-            DropdownButtonFormField<CategoriaEntity>(
-              value: _categoria,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: l.recurCategory),
-              items: cats
-                  .map((c) => DropdownMenuItem(
-                      value: c,
-                      child: Text('${c.icono} ${c.nombre}',
-                          overflow: TextOverflow.ellipsis)))
-                  .toList(),
-              onChanged: (c) => setState(() => _categoria = c),
-            ),
+            if (cats.isEmpty && !catProvider.loading)
+              // Sin categorías de este tipo: se explica qué hacer en vez de dejar la lista vacía.
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: cs.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.info_outline_rounded,
+                          size: 18, color: cs.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(l.gastoFormNoCategories,
+                            style: const TextStyle(fontSize: 13)),
+                      ),
+                    ]),
+              )
+            else
+              DropdownButtonFormField<int>(
+                // La clave fuerza a reconstruir la lista al cambiar de tipo.
+                key: ValueKey('categoria-$_tipo-${cats.length}'),
+                initialValue:
+                    cats.any((c) => c.id == _categoriaId) ? _categoriaId : null,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l.recurCategory),
+                items: cats
+                    .map((c) => DropdownMenuItem<int>(
+                        value: c.id,
+                        child: Text('${c.icono} ${c.nombre}',
+                            overflow: TextOverflow.ellipsis)))
+                    .toList(),
+                onChanged: (id) => setState(() => _categoriaId = id),
+              ),
             const SizedBox(height: 14),
             Text(l.recurFrequency,
                 style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),

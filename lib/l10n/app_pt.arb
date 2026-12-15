@@ -843,5 +843,7 @@
       }
     }
   },
-  "adminStatsDownloadError": "Não foi possível gerar o arquivo. Tente novamente."
+  "adminStatsDownloadError": "Não foi possível gerar o arquivo. Tente novamente.",
+  "adminLogsSearchHint": "Buscar por nome, usuário ou e-mail",
+  "adminLogsNoResults": "Nenhuma atividade corresponde à busca"
 }

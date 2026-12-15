@@ -574,6 +574,7 @@ class AdminLogsView extends StatefulWidget {
 
 class _AdminLogsViewState extends State<AdminLogsView> {
   late final LogsController _c;
+  final _buscarCtrl = TextEditingController();
 
   @override
   void initState() {
@@ -584,8 +585,39 @@ class _AdminLogsViewState extends State<AdminLogsView> {
 
   @override
   void dispose() {
+    _buscarCtrl.dispose();
     _c.dispose();
     super.dispose();
+  }
+
+  /// Caja para buscar la actividad de una persona (nombre, usuario o correo).
+  Widget _buscador() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: TextField(
+        controller: _buscarCtrl,
+        onChanged: _c.setBusqueda,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: context.l10n.adminLogsSearchHint,
+          prefixIcon: const Icon(Icons.search_rounded),
+          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _buscarCtrl,
+            builder: (_, v, __) => v.text.isEmpty
+                ? const SizedBox.shrink()
+                : IconButton(
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () {
+                      _buscarCtrl.clear();
+                      _c.setBusqueda('');
+                    },
+                  ),
+          ),
+          isDense: true,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+      ),
+    );
   }
 
   Widget _filtros() {
@@ -628,7 +660,9 @@ class _AdminLogsViewState extends State<AdminLogsView> {
     if (_c.logs.isEmpty) {
       return _Mensaje(
         icono: Icons.inbox_outlined,
-        texto: context.l10n.adminNoActivityRecorded,
+        texto: _c.busqueda.isNotEmpty
+            ? context.l10n.adminLogsNoResults
+            : context.l10n.adminNoActivityRecorded,
       );
     }
 
@@ -675,6 +709,8 @@ class _AdminLogsViewState extends State<AdminLogsView> {
     return AnimatedBuilder(
       animation: _c,
       builder: (_, __) => Column(children: [
+        // El buscador solo va en la vista general (en la de un usuario ya se sabe de quién es).
+        if (widget.uid == null) _buscador(),
         _filtros(),
         Expanded(child: _contenido()),
       ]),
