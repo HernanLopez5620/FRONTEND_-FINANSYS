@@ -845,5 +845,9 @@
   },
   "adminStatsDownloadError": "No se pudo generar el archivo. Inténtalo de nuevo.",
   "adminLogsSearchHint": "Buscar por nombre, usuario o correo",
-  "adminLogsNoResults": "Ninguna actividad coincide con la búsqueda"
+  "adminLogsNoResults": "Ninguna actividad coincide con la búsqueda",
+  "profileAvatarChange": "Cambiar avatar",
+  "profileAvatarTitle": "Elige tu avatar",
+  "profileAvatarRemove": "Quitar avatar",
+  "profileAvatarUpdated": "Avatar actualizado"
 }

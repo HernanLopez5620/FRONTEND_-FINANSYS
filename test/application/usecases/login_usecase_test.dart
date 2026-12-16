@@ -50,6 +50,7 @@ class MockAuthPort implements AuthPort {
     String? nombre,
     String? username,
     String? password,
+    String? fotoUrl,
   }) async =>
       throw UnimplementedError();
 

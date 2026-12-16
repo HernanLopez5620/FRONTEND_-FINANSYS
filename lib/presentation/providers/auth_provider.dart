@@ -1,7 +1,6 @@
+// presentation/providers/auth_provider.dart
 import 'dart:async';
-
 import 'package:flutter/foundation.dart';
-
 import '../../core/errors/app_errors.dart';
 import '../../core/session/session_events.dart';
 import '../../domain/entities/user_entity.dart';
@@ -313,6 +312,7 @@ class AuthProvider extends ChangeNotifier {
     String? nombre,
     String? username,
     String? password,
+    String? fotoUrl,
   }) async {
     _loading = true;
     _error = null;
@@ -324,6 +324,7 @@ class AuthProvider extends ChangeNotifier {
         nombre: nombre,
         username: username,
         password: password,
+        fotoUrl: fotoUrl,
       );
 
       _user = user;

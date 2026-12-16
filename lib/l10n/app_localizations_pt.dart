@@ -1615,4 +1615,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminLogsNoResults => 'Nenhuma atividade corresponde à busca';
+
+  @override
+  String get profileAvatarChange => 'Alterar avatar';
+
+  @override
+  String get profileAvatarTitle => 'Escolha seu avatar';
+
+  @override
+  String get profileAvatarRemove => 'Remover avatar';
+
+  @override
+  String get profileAvatarUpdated => 'Avatar atualizado';
 }

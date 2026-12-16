@@ -25,10 +25,12 @@ abstract class AuthPort {
   Future<UserEntity> getProfile();
   Future<List<UserEntity>> getUsers();
 
+  /// fotoUrl: null = no cambiar · '' = quitar avatar · 'avatar:<clave>' = elegir avatar.
   Future<UserEntity> updateProfile({
     String? nombre,
     String? username,
     String? password,
+    String? fotoUrl,
   });
 
   Future<({bool disponible, String msg})> checkUsername(String username);

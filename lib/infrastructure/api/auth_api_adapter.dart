@@ -93,6 +93,7 @@ class AuthApiAdapter implements AuthPort {
     String? nombre,
     String? username,
     String? password,
+    String? fotoUrl,
   }) async {
     final body = <String, dynamic>{};
 
@@ -106,6 +107,11 @@ class AuthApiAdapter implements AuthPort {
 
     if (password != null && password.isNotEmpty) {
       body['password'] = password;
+    }
+
+    // '' significa "quitar el avatar"; el backend lo guarda como vacío.
+    if (fotoUrl != null) {
+      body['foto_url'] = fotoUrl;
     }
 
     final res = await _http.put(

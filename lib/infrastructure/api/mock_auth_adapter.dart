@@ -89,6 +89,7 @@ class MockAuthAdapter implements AuthPort {
     String? nombre,
     String? username,
     String? password,
+    String? fotoUrl,
   }) async {
     await Future.delayed(const Duration(milliseconds: 400));
 
@@ -97,6 +98,7 @@ class MockAuthAdapter implements AuthPort {
       email: 'juan@ejemplo.com',
       nombre: nombre ?? 'Juan García',
       username: username ?? 'juangarcia123',
+      fotoUrl: (fotoUrl == null || fotoUrl.isEmpty) ? null : fotoUrl,
     );
   }
 

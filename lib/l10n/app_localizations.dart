@@ -2955,6 +2955,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ninguna actividad coincide con la búsqueda'**
   String get adminLogsNoResults;
+
+  /// No description provided for @profileAvatarChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar avatar'**
+  String get profileAvatarChange;
+
+  /// No description provided for @profileAvatarTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige tu avatar'**
+  String get profileAvatarTitle;
+
+  /// No description provided for @profileAvatarRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar avatar'**
+  String get profileAvatarRemove;
+
+  /// No description provided for @profileAvatarUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Avatar actualizado'**
+  String get profileAvatarUpdated;
 }
 
 class _AppLocalizationsDelegate

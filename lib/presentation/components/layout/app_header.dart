@@ -4,6 +4,7 @@ import '../../../l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../domain/entities/resumen_mes_entity.dart';
+import '../ui/user_avatar.dart';
 
 class AppHeader extends StatelessWidget {
   final ResumenMesEntity? resumen;
@@ -98,7 +99,7 @@ class AppHeader extends StatelessWidget {
         title:
             Text(ctx.l10n.headerLogout, style: TextStyle(color: cs.onSurface)),
         content: Text(ctx.l10n.headerLogoutConfirm,
-            style: TextStyle(color: cs.onSurface.withOpacity(0.7))),
+            style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
@@ -142,23 +143,13 @@ class AppHeader extends StatelessWidget {
           Builder(
             builder: (ctx) => GestureDetector(
               onTap: () => _mostrarMenu(ctx),
-              child: CircleAvatar(
+              child: UserAvatar(
+                fotoUrl: fotoUrl,
+                inicial: username.isNotEmpty ? username[0].toUpperCase() : 'U',
                 radius: 17,
-                backgroundColor: onHeader.withOpacity(0.2),
-                // Si hay foto se muestra encima; si falla al cargar, queda la inicial
-                foregroundImage: (fotoUrl != null && fotoUrl!.isNotEmpty)
-                    ? NetworkImage(fotoUrl!)
-                    : null,
-                onForegroundImageError: (fotoUrl != null && fotoUrl!.isNotEmpty)
-                    ? (_, __) {}
-                    : null,
-                child: Text(
-                  username.isNotEmpty ? username[0].toUpperCase() : 'U',
-                  style: TextStyle(
-                      color: onHeader,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600),
-                ),
+                fondo: onHeader.withValues(alpha: 0.2),
+                texto: onHeader,
+                fontSize: 14,
               ),
             ),
           ),
@@ -192,8 +183,8 @@ class AppHeader extends StatelessWidget {
         Center(
           child: Column(children: [
             Text(context.l10n.headerBalanceAvailable,
-                style:
-                    TextStyle(color: onHeader.withOpacity(0.7), fontSize: 12)),
+                style: TextStyle(
+                    color: onHeader.withValues(alpha: 0.7), fontSize: 12)),
             const SizedBox(height: 4),
             Text(
               Formatters.toCurrency(balance),
@@ -280,7 +271,7 @@ class _StatPill extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
-          color: onHeader.withOpacity(0.12),
+          color: onHeader.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -290,7 +281,8 @@ class _StatPill extends StatelessWidget {
               style: TextStyle(
                   color: onHeader, fontSize: 13, fontWeight: FontWeight.w600)),
           Text(label,
-              style: TextStyle(color: onHeader.withOpacity(0.6), fontSize: 9)),
+              style: TextStyle(
+                  color: onHeader.withValues(alpha: 0.6), fontSize: 9)),
         ]),
       ),
     );
